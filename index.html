@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>比价侠·株洲⇄三亚 元旦往返</title>
+<style>
+:root{--bg:#f3f7f8;--card:#fff;--ink:#0f172a;--mute:#64748b;--teal:#0f766e;--teal2:#115e59;--line:#e2e8f0;--warnbg:#fffbeb;--bad:#b91c1c;--badbg:#fef2f2;--okbg:#f0fdf4;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 12px 40px}
+header{background:linear-gradient(135deg,#0f766e,#0369a1);color:#fff;padding:22px 16px 18px;margin:0 -12px 14px}
+header .wrap{padding:0 16px}
+h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:6px 0 0;opacity:.92;font-size:14px}
+.chip{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;font-size:12px;margin:8px 6px 0 0;white-space:nowrap}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.05)}
+h2{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 small{font-weight:400;color:var(--mute);font-size:12px}
+h3{margin:0 0 6px;font-size:15px}
+p{margin:6px 0}
+.mute{color:var(--mute);font-size:13px}
+.note{border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0;background:#f1f5f9;border:1px solid var(--line)}
+.note.warn{background:var(--warnbg);border-color:#fde68a;color:#78350f}
+.note.bad{background:var(--badbg);border-color:#fecaca;color:#7f1d1d}
+.note.ok{background:var(--okbg);border-color:#bbf7d0;color:#14532d}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px}
+.opt.win{border-color:#0f766e;box-shadow:0 0 0 2px #0f766e22}
+.opt .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .tag{font-size:12px;font-weight:700;color:#fff;background:var(--teal);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.opt .tag.g2{background:#0369a1}.opt .tag.g3{background:#64748b}.opt .tag.no{background:var(--bad)}
+.opt .fl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0 4px;font-size:14px}
+.opt .fl span{text-align:right;color:var(--mute);white-space:nowrap}
+.risk{font-size:13px;color:#9a3412}
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.legs{grid-template-columns:1fr}}
+.leg h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.leg .best{font-size:13px;color:var(--teal);font-weight:700}
+.row{display:grid;grid-template-columns:64px 1fr 92px;gap:8px;align-items:center;margin:0 0 8px}
+.row label{font-size:13px;font-weight:600;color:#334155}
+input,select{font:inherit;width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus{outline:2px solid #0f766e55;border-color:var(--teal)}
+input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--teal)}
+.row input[type=number]{text-align:right}
+.tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin:2px 0 10px}
+.res{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.res .big{font-size:26px;font-weight:800;color:var(--teal2);letter-spacing:-.5px}
+.res .sub{font-size:13px;color:var(--mute)}
+.res .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0;border-bottom:1px dashed #c7d2fe}
+.res .line:last-of-type{border:0}
+.res .line b{text-align:right}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+button{font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+button:active{transform:translateY(1px)}
+.inline{width:70px;padding:4px 6px;display:inline-block}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border:0}
+.chk input{margin-top:4px;flex:none}
+.chk.done span.t{text-decoration:line-through;color:#94a3b8}
+.chk .t{font-size:14px}.chk .d{font-size:12px;color:var(--mute);margin-top:2px}
+.unv{font-size:11px;color:#b45309;border:1px solid #fcd34d;border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.tl{list-style:none;margin:0;padding:0 0 0 4px}
+.tl li{position:relative;padding:0 0 14px 22px;font-size:14px}
+.tl li:before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.tl li:after{content:"";position:absolute;left:7px;top:17px;bottom:-2px;width:2px;background:#cbd5e1}
+.tl li:last-child:after{display:none}
+.tl b{color:var(--teal2)}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:#334155;padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+footer{font-size:12px;color:var(--mute);text-align:center;padding:10px 0 0}
+#ver{position:fixed;right:10px;bottom:10px;font-size:11px;color:#94a3b8;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🟣 比价侠 · 株洲 ⇄ 三亚 元旦往返</h1>
+  <p>2026-12-31（周四）20:00 从株洲出发 · 2027-01-03（周日）傍晚返程</p>
+  <div>
+    <span class="chip">去：长沙黄花 CSX → 三亚凤凰 SYX</span>
+    <span class="chip">返：三亚 → 长沙</span>
+    <span class="chip">资料查于 2026-12-24</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+<div class="note">
+  <b>怎么用：</b>纯网页抓不到携程/去哪儿的实时价（登录墙+反爬），所以——① 先看下面的<b>推荐组合</b>锁定 2～3 个航班；② 打开航司 App、携程、去哪儿、美团，把看到的<b>实付价</b>填进「比价录入」；③ 工具自动算总账、标出最省组合；④ 下单前把「优惠清单」过一遍。录入的数据只存在你手机里。
+</div>
+
+<div class="card">
+  <h2>① 推荐组合 <small>按你「31 号 20:00 才能走」的时间窗排的</small></h2>
+
+  <div class="opt win">
+    <div class="hd"><h3>直飞 · 最晚班（唯一接得上 20:00 出发的）</h3><span class="tag">首选</span></div>
+    <div class="fl">
+      <b>去 12/31 首都航空 JD5766 · 22:20 → 00:30(+1) · T2 起飞</b><span>长沙 → 三亚</span>
+      <b>返 01/03 三亚 → 长沙 19:00～19:45 航段</b><span>当天最晚 19:45 起飞</span>
+    </div>
+    <p>飞行约 2h10m。首都航空是低成本航，<b>看清行李额</b>（托运可能要另买）。黄花机场值机<b>起飞前 35 分钟截止</b>，即 21:45。</p>
+    <p class="risk">⚠️ 20:00 从株洲出发 → 必须自驾 / 顺风车 / 出租直达 T2 出发层（约 65km、1 小时），21:00 到，<b>提前在 App 值机、不托运</b>。赶不上就选「稳一点」那组。</p>
+  </div>
+
+  <div class="opt">
+    <div class="hd"><h3>直飞 · 稳一点（需要 18:00 左右离开株洲）</h3><span class="tag g2">次选</span></div>
+    <div class="fl">
+      <b>去 12/31 晚班 · 南航 CZ3943 19:30→21:55，或 19:50→22:10 那班</b><span>22:15 前落地</span>
+      <b>返 01/03 同上</b><span>最晚 19:45</span>
+    </div>
+    <p>22:15 前到三亚，市区酒店 23:00 入住，第二天不困。18:00 走可以坐机场大巴 / 滴滴站点巴士，不用赶。</p>
+  </div>
+
+  <div class="opt">
+    <div class="hd"><h3>省钱兜底 · 高铁去广州飞</h3><span class="tag g3">只在直飞贵过 ¥1400/段时考虑</span></div>
+    <div class="fl">
+      <b>株洲西 → 广州南 高铁约 2h（二等座约 ¥260）</b><span>广州南住一晚 ¥150～250</span>
+      <b>01/01 广州 → 三亚 早班（含税约 ¥400～700）</b><span>返程仍飞回长沙</span>
+    </div>
+    <p class="mute">折腾一晚、少睡一觉，总花费和直飞差不了多少，只做备胎。</p>
+  </div>
+
+  <div class="opt">
+    <div class="hd"><h3>火车直达：不可行</h3><span class="tag no">排除</span></div>
+    <p class="mute">途经株洲的 K457（新乡→三亚）目前全线停运；北京→三亚 Z501/Z201 不停株洲且要 36h+。3 天假期不走这条路。</p>
+  </div>
+
+  <div class="note ok">
+    <b>回株洲怎么走（返程落地 21:10～21:55）：</b>机场→株洲大巴 19:20/20:30 已收班；① <b>磁浮</b>机场站末班 22:30（双休/节假日前夜延到 23:00）→ 长沙南 ¥20 → 高铁 15 分钟到株洲西；② <b>顺风车/出租</b>直达株洲约 ¥200～260、1 小时，到家约 23:00～23:30。
+  </div>
+</div>
+
+<div class="card">
+  <h2>② 比价录入 <small>填各 App 显示的「实付价」，自动排名</small></h2>
+  <div class="legs">
+    <div class="leg">
+      <h3>去程 12/31 长沙→三亚 <span class="best" id="bestGo"></span></h3>
+      <div class="tog"><input type="checkbox" id="taxGo"><label for="taxGo">我填的是裸票价，自动加税费 ¥200（机建 50 + 燃油 150）</label></div>
+      <div id="go"></div>
+    </div>
+    <div class="leg">
+      <h3>返程 01/03 三亚→长沙 <span class="best" id="bestBk"></span></h3>
+      <div class="tog"><input type="checkbox" id="taxBk"><label for="taxBk">我填的是裸票价，自动加税费 ¥200</label></div>
+      <div id="bk"></div>
+    </div>
+  </div>
+  <div class="res" id="res"></div>
+  <div class="bar">
+    <button class="pri" id="copy">📋 复制结论</button>
+    <button id="clear">清空录入</button>
+    <span class="mute">地面交通预算 ¥<input id="ground" class="inline" type="number" inputmode="numeric" value="260">（株洲⇄机场往返打车估算）</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>③ 优惠清单 <small>下单前逐项过，能省一段是一段</small></h2>
+  <div id="coupons"></div>
+</div>
+
+<div class="card">
+  <h2>④ 时间线</h2>
+  <h3>去程 12/31（按 22:20 航班）</h3>
+  <ul class="tl">
+    <li><b>20:00</b> 株洲出发（自驾/顺风车/出租直达机场出发层）</li>
+    <li><b>21:00</b> 到 T2，已在线值机 → 直接过安检</li>
+    <li><b>21:45</b> 值机/截载截止（起飞前 35 分钟）</li>
+    <li><b>22:20</b> 起飞 → <b>00:30</b> 到三亚凤凰</li>
+    <li><b>00:30～01:00</b> 机场巴士 1 号线（09:00–24:00）已收班 → 打车到市区约 20～30 分钟、¥30 左右</li>
+  </ul>
+  <h3 style="margin-top:10px">返程 01/03（按 19:00～19:45 航班）</h3>
+  <ul class="tl">
+    <li><b>16:30</b> 到三亚机场（起飞前 2h）</li>
+    <li><b>19:00～19:45</b> 起飞 → <b>21:10～21:55</b> 落地长沙</li>
+    <li><b>≤22:30</b> 磁浮机场站末班 → 长沙南 ¥20 → 高铁到株洲西约 15 分钟</li>
+    <li>或：机场打车/顺风车回株洲 ¥200～260，约 1 小时</li>
+  </ul>
+  <p class="mute">如果你要的是「3 号 19:00 前到家」：三亚得 ≤14:00 起飞（15:30 前后落地长沙），回株洲约 17:30～18:00。</p>
+  <details><summary>株洲⇄长沙机场 的所有走法</summary>
+    <table>
+      <tr><th>方式</th><th>票价</th><th>时间 / 末班</th><th>备注</th></tr>
+      <tr><td>滴滴小程序「站点巴士」</td><td>¥39.9 起</td><td>班次在小程序里查</td><td>12/4 新开，株洲天元/石峰 7 站，直达 T1/T2 出发层；无托运可在城市候机楼先值机</td></tr>
+      <tr><td>机场大巴 株洲线</td><td>¥34～40</td><td>株洲→机场 末班 17:00～19:30（来源不一）；机场→株洲 末班 19:20 / 20:30</td><td>绿园酒店 / 红港路西上车；20:00 出发用不上</td></tr>
+      <tr><td>磁浮 + 高铁</td><td>¥20 + 约 ¥25</td><td>磁浮机场站末班 22:30（假日 23:00）</td><td>机场⇄长沙南 20 分钟，长沙南→株洲西 15 分钟；要先到长沙南</td></tr>
+      <tr><td>自驾 / 顺风车 / 出租</td><td>顺风车 ¥60～80/人；出租 ¥200～260</td><td>约 1 小时</td><td>唯一能 20:00 出发还赶得上 22:20 航班的方式</td></tr>
+    </table>
+  </details>
+</div>
+
+<div class="card">
+  <h2>⑤ 票价参考 <small>让你填价时心里有数</small></h2>
+  <table>
+    <tr><th>口径</th><th>价格</th><th>说明</th></tr>
+    <tr><td>长沙⇄三亚 12 月往返样本</td><td>约 ¥1466（不含税）</td><td>第三方比价站 12/30–1/3 档，元旦前后的淡季水平</td></tr>
+    <tr><td>单程 淡季日历低价</td><td>¥400～810</td><td>12 月工作日；元月均价约 ¥1000+</td></tr>
+    <tr><td>每段必缴</td><td>¥200</td><td>机建 50 + 燃油 150（12/5 起长途航线涨到 150）</td></tr>
+    <tr><td>元旦峰值预估</td><td>单程含税 ¥900～1300</td><td>12/31 去程、1/3 返程是全假期最贵两天；飞三亚预订热度月环比 +152%</td></tr>
+  </table>
+  <div class="note warn"><b>结论：现在就买，别等。</b>低价窗口 12 月底结束，元旦当天与返程日率先涨价，越靠近只剩高价舱。看到 ≤ 预估下限的价直接下单，退票规则选「起飞前 7 天以上免手续费」那种。</div>
+</div>
+
+<footer>小紫妹妹出品 · 数据来源：机场官网 / 本地宝 / 飞常准 / 第三方比价站 / 银联官网公开信息 · 班次票价以各 App 实时为准</footer>
+</div>
+<div id="ver"></div>
+
+<script>
+window.__VER='1.0';
+document.getElementById('ver').textContent='v'+window.__VER;
+var KEY='sanyabijia_v1';
+var PLAT=['航司App','携程','去哪儿','美团','同程','飞猪','飞常准','其他'];
+var COUPONS=[
+ {t:'云闪付 → 搜「跨年迎新享优惠」',d:'银联跨年新春活动 2026-12-21～2027-02-28，400 余项优惠，含去哪儿等订票立减，可与银行/政府券叠加'},
+ {t:'云闪付 → 「银联优惠日」/「玩赚中心」',d:'每周固定日的银行立减、随机立减，先领再用'},
+ {t:'云闪付 → 「冬季文旅消费季」',d:'上传出行票根完成任务 / 核销指定券，抽 ¥2～1000 线下券（回来还能用）'},
+ {t:'云闪付 → 本地专区（湖南）',d:'航司立减券各省不同，定位湖南看有没有南航/湖南航空/海航的机票券'},
+ {t:'航司 App 直销先比一遍',d:'首都航空 App（JD5766，低成本，看行李额）/ 南航 App（CZ3943）/ 海航 App / 湖南航空。直销通常持平或便宜 ¥10～50，退改更顺'},
+ {t:'飞常准 App 机票页搜索栏输口令「机票200」',d:'飞常准官方页面给的领红包入口，具体金额以活动页为准'},
+ {t:'美团 搜索框口令：997997 / 995995 / 999600 / 992992',d:'网传口令：通用大额券 / 燃油补贴券 / 新老通用券 / 特价机票券',u:1},
+ {t:'携程 / 去哪儿 / 同程 新人券、会员日',d:'去哪儿「低价日历」顺手看 1/3 前后一天；老账号看「我的-优惠券」有没有快过期的机票券'},
+ {t:'支付环节：信用卡 / 银行立减',d:'航司联名卡、银行 App 机票专区常有满减；以收银台实际显示为准'},
+ {t:'买贵了怎么救',d:'多数国内机票起飞前 8 天以上退票免手续费（下单时核对退改规则），看到更低可退旧订新'}
+];
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+var S=load();
+if(!S.go)S.go={};if(!S.bk)S.bk={};if(!S.c)S.c={};
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function renderLeg(id,key){
+  var el=document.getElementById(id);
+  el.innerHTML='';
+  PLAT.forEach(function(p,i){
+    var v=S[key][i]||{};
+    var row=document.createElement('div');row.className='row';
+    row.innerHTML='<label>'+p+'</label><input type="text" placeholder="航班/时间" data-k="f" value="'+esc(v.f)+'"><input type="number" inputmode="decimal" placeholder="实付¥" data-k="p" value="'+(v.p!=null?esc(v.p):'')+'">';
+    el.appendChild(row);
+  });
+  document.getElementById(key=='go'?'taxGo':'taxBk').checked=!!S[key]._tax;
+}
+function price(key,i){var v=S[key][i]||{};if(v.p==null||v.p==='')return null;var n=+v.p;if(S[key]._tax)n+=200;return n}
+function best(key){var b=null;PLAT.forEach(function(p,i){var n=price(key,i);if(n!=null&&(b==null||n<b.n))b={n:n,i:i}});return b}
+function calc(){
+  var g=best('go'),b=best('bk'),ground=+document.getElementById('ground').value||0;
+  document.getElementById('bestGo').textContent=g?('最低 ¥'+g.n+' · '+PLAT[g.i]):'';
+  document.getElementById('bestBk').textContent=b?('最低 ¥'+b.n+' · '+PLAT[b.i]):'';
+  var h='';
+  if(!g&&!b){h='<div class="sub">还没录价。去哪几个 App 看到数字就填进来，这里实时算。</div>'}
+  else{
+    if(g)h+='<div class="line"><span>去程 12/31 · '+PLAT[g.i]+(S.go[g.i].f?' · '+esc(S.go[g.i].f):'')+'</span><b>¥'+g.n+'</b></div>';
+    if(b)h+='<div class="line"><span>返程 01/03 · '+PLAT[b.i]+(S.bk[b.i].f?' · '+esc(S.bk[b.i].f):'')+'</span><b>¥'+b.n+'</b></div>';
+    if(ground)h+='<div class="line"><span>地面交通预算</span><b>¥'+ground+'</b></div>';
+    var t=(g?g.n:0)+(b?b.n:0)+ground;
+    var miss=g&&b?'':(g?'（还差返程）':'（还差去程）');
+    h+='<div style="margin-top:8px">往返总预算 <span class="big">¥'+t+'</span><span class="sub">'+miss+'</span></div>';
+    var same=[];
+    PLAT.forEach(function(p,i){var a=price('go',i),c=price('bk',i);if(a!=null&&c!=null)same.push({p:p,t:a+c+ground})});
+    if(g&&b&&same.length){same.sort(function(x,y){return x.t-y.t});var m=same[0];if(m.t<t)h+='<div class="sub">同一平台买往返最低：'+m.p+' ¥'+m.t+'（同平台往往还能叠往返券）</div>'}
+  }
+  document.getElementById('res').innerHTML=h;
+  window.__summary={go:g?{p:PLAT[g.i],n:g.n,f:S.go[g.i].f}:null,bk:b?{p:PLAT[b.i],n:b.n,f:S.bk[b.i].f}:null,ground:ground,total:(g?g.n:0)+(b?b.n:0)+ground};
+}
+['go','bk'].forEach(function(key){
+  renderLeg(key,key);
+  document.getElementById(key).addEventListener('input',function(e){
+    var i=[].indexOf.call(e.currentTarget.children,e.target.parentNode);
+    S[key][i]=S[key][i]||{};S[key][i][e.target.dataset.k]=e.target.value;save();calc();
+  });
+  document.getElementById(key=='go'?'taxGo':'taxBk').addEventListener('change',function(e){S[key]._tax=e.target.checked;save();calc()});
+});
+var gEl=document.getElementById('ground');
+if(S.g)gEl.value=S.g;
+gEl.addEventListener('input',function(){S.g=this.value;save();calc()});
+document.getElementById('clear').addEventListener('click',function(){
+  if(!confirm('清空全部录入的报价？'))return;
+  S.go={};S.bk={};save();renderLeg('go','go');renderLeg('bk','bk');calc();
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var s=window.__summary||{},t='株洲⇄三亚元旦往返 · 比价结论\n';
+  if(s.go)t+='去程 12/31：'+s.go.p+(s.go.f?' '+s.go.f:'')+' ¥'+s.go.n+'\n';
+  if(s.bk)t+='返程 01/03：'+s.bk.p+(s.bk.f?' '+s.bk.f:'')+' ¥'+s.bk.n+'\n';
+  t+='往返总预算 ¥'+(s.total||0)+'（含地面交通 '+(s.ground||0)+'）';
+  function done(){alert('已复制，可以粘贴发人')}
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){alert(t)}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
+});
+var cEl=document.getElementById('coupons');
+COUPONS.forEach(function(c,i){
+  var l=document.createElement('label');l.className='chk'+(S.c[i]?' done':'');
+  l.innerHTML='<input type="checkbox" '+(S.c[i]?'checked':'')+'><div><span class="t">'+c.t+(c.u?'<span class="unv">未核实</span>':'')+'</span><div class="d">'+c.d+'</div></div>';
+  l.querySelector('input').addEventListener('change',function(e){S.c[i]=e.target.checked;l.classList.toggle('done',e.target.checked);save()});
+  cEl.appendChild(l);
+});
+calc();
+</script>
+</body>
+</html>
